@@ -30,12 +30,62 @@
 
 ## 🚀 Быстрый старт
 
-1. Установите зависимости: `sudo apt install python3-tk iptables ipset` и `pip install customtkinter psutil pystray pillow`
-2. Скопируйте папку проекта в домашний каталог (или распакуйте релиз).
-3. Запустите: `python3 zapret_new.py` (нужны права на управление службой — настройте NOPASSWD для `systemctl stop/start/restart zapret`).
-4. Включите обход нажатием на центральную кнопку и выберите рабочую стратегию.
+### 1. Установите зависимости
 
-> При первом запуске лаунчер сам создаст systemd-службу `zapret` и включит автозапуск при входе в систему.
+**Ubuntu / Debian:**
+```bash
+sudo apt update
+sudo apt install -y python3 python3-tk python3-pip iptables ipset unzip
+pip install customtkinter psutil pystray pillow
+```
+
+**Arch Linux / Manjaro:**
+```bash
+sudo pacman -S --needed python tk python-pip iptables ipset unzip
+pip install customtkinter psutil pystray pillow
+```
+
+> Если pip ругается на «externally managed environment» — добавьте флаг `--break-system-packages`.
+
+### 2. Скачайте и распакуйте релиз
+
+```bash
+cd ~
+wget https://github.com/Aikiovade/ZapretLauncher-Linux/releases/download/v1.1/ZapretLauncher-Linux-1.1.zip
+unzip ZapretLauncher-Linux-1.1.zip -d ZapretLauncher-Linux
+cd ZapretLauncher-Linux
+```
+
+### 3. Установите скрипт iptables (обязательно)
+
+Служба запускает его при старте/остановке:
+```bash
+sudo cp zapret_iptables.sh /opt/zapret_iptables.sh
+sudo chmod +x /opt/zapret_iptables.sh
+```
+
+### 4. Разрешите лаунчеру управлять службой без пароля
+
+Создайте файл (замените `username` на ваше имя пользователя):
+```bash
+sudo visudo -f /etc/sudoers.d/zapret
+```
+и вставьте:
+```
+username ALL=(ALL) NOPASSWD: /usr/bin/systemctl stop zapret, /usr/bin/systemctl start zapret, /usr/bin/systemctl restart zapret, /usr/bin/systemctl enable zapret, /usr/bin/systemctl disable zapret, /usr/bin/systemctl daemon-reload, /usr/bin/cp /tmp/zapret_unit_* /etc/systemd/system/zapret.service, /usr/bin/pkill -f nfqws, /usr/bin/pkill -f tg-ws-proxy, /usr/bin/bash /opt/zapret_iptables.sh *
+```
+
+### 5. Запустите
+
+```bash
+python3 zapret_new.py
+```
+
+Нажмите центральную кнопку, чтобы включить обход, и выберите рабочую стратегию. При первом запуске лаунчер сам создаст systemd-службу `zapret`.
+
+### 6. Автозапуск (опционально)
+
+Включите переключатель автозапуска в настройках лаунчера — он создаст `~/.config/autostart/Zapret.desktop`, и приложение будет стартовать вместе с входом в систему (обход при этом работает независимо как systemd-служба).
 
 ---
 
