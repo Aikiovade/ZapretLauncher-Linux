@@ -1,0 +1,11 @@
+{
+  "version": "1.1",
+  "hash": "EA3E40554879DDD069194DA95E890754570506DE06CE8BD4CFB21A9BCA444D33",
+  "download_url": "https://github.com/Aikiovade/ZapretLauncher-Linux/releases/download/v1.1/ZapretLauncher-Linux-1.1.zip",
+  "changelog": [
+    "+ Обновления берутся из отдельного Linux-репозитория",
+    "+ Исправлено ложное уведомление об обновлении (показывало виндовый .exe)",
+    "+ Фикс флоу обновления: бинарь корректно заменяется после распаковки",
+    "+ Версия 1.1"
+  ]
+}
